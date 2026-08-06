@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------
+   Variables de color: TEMA CLARO (por defecto)
+   -------------------------------------------------- */
+:root {
+    --color-fondo: #f4f4f4;
+    --color-texto: #222;
+    --color-header-fondo: #2c3e50;
+    --color-header-texto: #fff;
+
+    --color-panel-fondo: #fff;
+    --color-borde: #ddd;
+
+    --color-boton-fondo: #2c3e50;
+    --color-boton-hover: #1a2530;
+    --color-boton-texto: #fff;
+
+    --color-tokens: #1f6fb2;
+    --color-ast: #0f8f72;
+    --color-semantico: #c0552b;
+
+    --color-error-fondo: #fdecea;
+    --color-error-borde: #f5b8b1;
+    --color-error-texto: #922b21;
+}
+
+/* --------------------------------------------------
+   Variables de color: TEMA OSCURO
+   Se activa poniendo data-tema="oscuro" en <body>
+   -------------------------------------------------- */
+body[data-tema="oscuro"] {
+    --color-fondo: #1a1d23;
+    --color-texto: #e8e8e8;
+    --color-header-fondo: #11141a;
+    --color-header-texto: #f0f0f0;
+
+    --color-panel-fondo: #262a33;
+    --color-borde: #3a3f4b;
+
+    --color-boton-fondo: #3d5a80;
+    --color-boton-hover: #4d6f9e;
+    --color-boton-texto: #fff;
+
+    --color-tokens: #6cb2eb;
+    --color-ast: #4fd1a5;
+    --color-semantico: #f0955f;
+
+    --color-error-fondo: #3a2222;
+    --color-error-borde: #6e3a3a;
+    --color-error-texto: #f5a8a0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header {
+    background-color: var(--color-header-fondo);
+    color: var(--color-header-texto);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* Botón para alternar tema, dentro del header */
+#btn-tema {
+    background: transparent;
+    border: 1px solid var(--color-header-texto);
+    color: var(--color-header-texto);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#btn-tema:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* --------------------------------------------------
+   Zona de entrada: selector de ejemplos + textarea + boton
+   -------------------------------------------------- */
+
+#entrada {
+    background-color: var(--color-panel-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+/* Barra con el selector de ejemplos, encima del textarea */
+#barra-ejemplos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#barra-ejemplos label {
+    font-size: 13px;
+    color: var(--color-texto);
+}
+
+#selector-ejemplos {
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-panel-fondo);
+    color: var(--color-texto);
+}
+
+#codigo-fuente {
+    width: 100%;
+    height: 160px;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    resize: vertical;
+    background-color: var(--color-panel-fondo);
+    color: var(--color-texto);
+}
+
+#btn-compilar {
+    display: block;
+    margin-top: 12px;
+    margin-left: auto;
+    background-color: var(--color-boton-fondo);
+    color: var(--color-boton-texto);
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#btn-compilar:hover {
+    background-color: var(--color-boton-hover);
+}
+
+/* --------------------------------------------------
+   Zona de resultados: 3 paneles lado a lado
+   -------------------------------------------------- */
+
+#resultados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    background-color: var(--color-panel-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 14px;
+    min-height: 220px;
+    overflow-x: auto;
+}
+
+.panel h2 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    border-bottom: 2px solid;
+    padding-bottom: 6px;
+}
+
+.panel pre {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    color: var(--color-texto);
+}
+
+/* Colores distintivos por etapa */
+
+#panel-tokens h2 {
+    color: var(--color-tokens);
+    border-color: var(--color-tokens);
+}
+
+#panel-ast h2 {
+    color: var(--color-ast);
+    border-color: var(--color-ast);
+}
+
+#panel-semantico h2 {
+    color: var(--color-semantico);
+    border-color: var(--color-semantico);
+}
+
+/* --------------------------------------------------
+   Zona de errores
+   -------------------------------------------------- */
+
+#errores {
+    background-color: var(--color-error-fondo);
+    border: 1px solid var(--color-error-borde);
+    color: var(--color-error-texto);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+}
+
+#errores h2 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--color-error-texto);
+}
+
+#errores ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* --------------------------------------------------
+   Responsive: apilar paneles en pantallas angostas
+   -------------------------------------------------- */
+
+@media (max-width: 800px) {
+    #resultados {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel-terminal {
+    background-color: #111;
+    color: #39ff88;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 20px;
+    min-height: 100px;
+}
+
+.panel-terminal h2 {
+    color: #39ff88;
+    font-size: 15px;
+    margin: 0 0 10px 0;
+}
+
+.panel-terminal pre {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    margin: 0;
+}

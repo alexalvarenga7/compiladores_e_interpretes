@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es ">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="compilador.css">
+    <title>Compilador</title>
+
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>Compilador JS</h1>
+            <button id="btn-tema">🌙 Modo oscuro</button>
+        </header>
+
+        <section id="entrada">
+            <div id="barra-ejemplos">
+                <label for="selector-ejemplos">Cargar ejemplo:</label>
+                <select id="selector-ejemplos">
+                    <option value="">-- Selecciona --</option>
+                    <option value="valido">Código válido (if/else)</option>
+                    <option value="funcion">Función con parámetros</option>
+                    <option value="errorLexico">Error léxico</option>
+                    <option value="errorSintactico">Error sintáctico</option>
+                    <option value="errorSemantico">Error semántico</option>
+                </select>
+            </div>
+
+            <textarea id="codigo-fuente" placeholder="Escribe tu código aquí..."></textarea>
+            <button id="btn-compilar">Compilar</button>
+        </section>
+
+        <section id="panel-ejecucion" class="panel-terminal">
+            <h2>Salida de ejecución</h2>
+            <pre id="salida-ejecucion"></pre>
+        </section>
+
+
+
+        <section id="resultados">
+            <div class="panel" id="panel-tokens">
+                <h2>Tokens (léxico)</h2>
+                <pre id="salida-tokens"></pre>
+            </div>
+
+            <div class="panel" id="panel-ast">
+                <h2>Árbol sintáctico</h2>
+                <pre id="salida-ast"></pre>
+            </div>
+
+            <div class="panel" id="panel-semantico">
+                <h2>Análisis semántico</h2>
+                <pre id="salida-semantico"></pre>
+            </div>
+        </section>
+
+
+
+
+        <section id="errores" class="oculto"></section>
+    </main>
+
+
+
+    <script src="compilador.js"></script>
+</body>
+
+</html>
